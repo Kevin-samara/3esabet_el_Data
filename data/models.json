@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fitness-coach",
+    "name": "Fitness Coach API",
+    "base_url": "https://college2-j1y8.vercel.app",
+    "description": "",
+    "builtin": true,
+    "added_at": "2026-12-16T00:00:00+00:00"
+  },
+  {
+    "id": "bank-marketing",
+    "name": "Bank Marketing API",
+    "base_url": "https://tadreeb-m3edaney-project.vercel.app",
+    "description": "",
+    "builtin": true,
+    "added_at": "2026-12-16T00:00:00+00:00"
+  },
+  {
+    "id": "gaming-addiction",
+    "name": "Gaming Addiction API",
+    "base_url": "https://the-project-weld.vercel.app",
+    "description": "",
+    "builtin": true,
+    "added_at": "2026-12-16T00:00:00+00:00"
+  }
+]

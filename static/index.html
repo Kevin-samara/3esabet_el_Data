@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عصابة الداتا | 3esabet el data</title>
+  <meta name="description" content="ملخص تفاعلي لسبعة أسابيع من تعلّم Python وتحليل البيانات وMachine Learning، مع معمل لتجربة موديلات حقيقية عبر APIs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="weeks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="brand" href="#home" data-i18n="brand">عصابة الداتا</a>
+      <nav class="main-nav" id="mainNav" aria-label="أقسام الصفحة">
+        <a href="#home" data-i18n="homeNav">الرئيسية</a>
+        <a href="#journey" data-i18n="journeyNav">الأسابيع السبعة</a>
+        <a href="#lab" data-i18n="labNav">معمل الموديلات</a>
+        <div id="modelNav" class="model-nav" aria-label="Model navigation"></div>
+        <button type="button" id="addBtn" class="btn primary nav-add" data-i18n="addModel">إضافة موديل</button>
+        <button type="button" id="langToggle" class="lang-toggle" aria-label="Switch language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="home" class="home-page"><div class="wrap home-inner">
+      <p class="eyebrow" data-i18n="homeEyebrow">مشروعنا في تعلم الآلة</p>
+      <h1 class="home-title"><span data-i18n="projectNameLead">عصابة</span> <span class="home-accent" data-i18n="projectNameAccent">الداتا</span></h1>
+      <p class="home-subtitle" data-i18n="homeSubtitle">مجموعة من مشاريع تعلم الآلة وواجهات API، تم تطويرها وتحويلها إلى تجربة تفاعلية واحدة.</p>
+      <div class="home-stats"><div><strong>3</strong><span data-i18n="modelsCount">موديلات مستقلة</span></div><div><strong>4</strong><span data-i18n="teamCount">فرق عمل</span></div><div><strong>1</strong><span data-i18n="platformCount">منصة موحدة</span></div></div>
+      <div class="team-heading"><div><p class="eyebrow" data-i18n="teamEyebrow">أصحاب المشروع</p><h2 data-i18n="teamTitle">فريق عصابة الداتا</h2></div><p class="muted" data-i18n="teamLead">تعرّف على أصحاب الموديلات والمساهمين في المشروع.</p></div>
+      <div class="team-grid">
+        <article class="team-card team-card-featured"><span class="team-number">01</span><h3>Kevin Samara Saeed</h3><h3>Maro Makram</h3><p data-i18n="coreTeamRole">المؤسسون وتطوير المنصة وتجميع المشاريع</p><span class="team-tag" data-i18n="platformTeam">الفريق الأساسي</span></article>
+        <article class="team-card"><span class="team-number">02</span><h3>Hedra Kamal</h3><p data-i18n="gamingOwner">صاحب موديل Gaming Addiction</p><div class="team-actions"><button type="button" class="btn ghost" data-open-model="gaming-addiction" data-i18n="tryModelBtn">جرّب الموديل</button><a class="btn text-btn" href="https://the-project-weld.vercel.app/docs" target="_blank" rel="noopener" data-i18n="directApi">رابط الـ API</a></div></article>
+        <article class="team-card"><span class="team-number">03</span><h3>George Nashaat</h3><p data-i18n="fitnessOwner">صاحب موديل Fitness Coach</p><div class="team-actions"><button type="button" class="btn ghost" data-open-model="fitness-coach" data-i18n="tryModelBtn">جرّب الموديل</button><a class="btn text-btn" href="https://college2-j1y8.vercel.app/docs" target="_blank" rel="noopener" data-i18n="directApi">رابط الـ API</a></div></article>
+        <article class="team-card"><span class="team-number">04</span><h3>Bishoy Sameh</h3><h3>Poula Saleeb</h3><p data-i18n="bankOwner">أصحاب موديل Bank Marketing</p><div class="team-actions"><button type="button" class="btn ghost" data-open-model="bank-marketing" data-i18n="tryModelBtn">جرّب الموديل</button><a class="btn text-btn" href="https://tadreeb-m3edaney-project.vercel.app/docs" target="_blank" rel="noopener" data-i18n="directApi">رابط الـ API</a></div></article>
+      </div><div class="home-cta"><div><h2 data-i18n="exploreTitle">جاهز تستكشف الموديلات؟</h2><p data-i18n="exploreLead">انتقل إلى معمل الموديلات وشغّل أي نموذج بنفسك.</p></div><a href="#lab" class="btn primary" data-i18n="exploreBtn">استكشف الموديلات</a></div>
+    </div></section>
+    <section class="hero">
+      <div class="wrap">
+        <p id="author" class="author" hidden></p>
+        <h1 data-i18n="heroTitle">سبعة أسابيع من Python إلى موديلات تتوقع</h1>
+        <p class="lead" data-i18n="heroLead">هذا ملخص تفاعلي لرحلة التعلّم. اختر أي أسبوع على المنحنى لتشاهد ما تعلمته والكود المستخدم. وفي معمل الموديلات تجرّب الـ APIs الحقيقية، وتضيف موديلًا جديدًا بمجرد رابطه.</p>
+
+        <figure class="plot">
+          <figcaption data-i18n="curveCaption">الساعات التراكمية. اختر أسبوعًا من النقاط.</figcaption>
+          <div id="curve" class="curve" dir="ltr"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="journey" class="section wrap" aria-labelledby="journey-h">
+      <h2 id="journey-h"><span data-i18n="weekHeading">الأسبوع</span> <span id="weekNum"></span>: <span id="weekTitle" dir="ltr"></span></h2>
+      <p class="sub" id="weekMeta"></p>
+      <div id="weekDetail" class="detail" aria-live="polite"></div>
+    </section>
+
+    <section id="lab" class="section wrap" aria-labelledby="lab-h">
+      <h2 id="lab-h" data-i18n="labTitle">معمل الموديلات</h2>
+      <p class="sub" data-i18n="labLead">كل موديل هو API مستقل. الصفحة تقرأ وصفه من <span class="mono" dir="ltr">openapi.json</span> وتبني فورم التجربة تلقائيًا، لذلك يعمل أي موديل جديد بدون تعديل في الكود.</p>
+
+      <div class="lab">
+        <div id="workbench" class="workbench page-transition" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap" data-i18n="footer">الواجهة: HTML و CSS و JavaScript. الـ Backend: Flask. الموديلات: APIs مستقلة.</div>
+  </footer>
+
+  <dialog id="addDialog" aria-labelledby="addTitle">
+    <form id="addForm" novalidate>
+      <h3 id="addTitle" data-i18n="addModel">إضافة موديل</h3>
+      <p class="hint" data-i18n="addHint">الصق رابط الـ API أو رابط صفحة <span class="mono" dir="ltr">/docs</span> الخاصة به. يجب أن يعرض الـ API الملف <span class="mono" dir="ltr">/openapi.json</span> (مثل FastAPI).</p>
+      <label for="addUrl"><span class="key" data-i18n="apiUrl">رابط الـ API</span></label>
+      <input id="addUrl" name="url" type="url" dir="ltr" placeholder="https://my-model.vercel.app" required autocomplete="off">
+      <label for="addName"><span class="key" data-i18n="optionalName">الاسم (اختياري)</span></label>
+      <input id="addName" name="name" type="text" maxlength="80" autocomplete="off">
+      <p id="addMsg" class="form-msg" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="addSubmit" data-i18n="checkAdd">فحص وإضافة</button>
+        <button type="button" class="btn ghost" id="addCancel" data-i18n="cancel">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
